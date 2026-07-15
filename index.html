@@ -301,10 +301,10 @@
   .btn-line{
     font-family:var(--sans);
     display:block;width:100%;
-    background:#fff;color:var(--green-deep);
+    background:var(--gold);color:#fff;
     border:none;border-radius:999px;
-    font-size:.95rem;font-weight:700;letter-spacing:.08em;
-    padding:14px 10px;cursor:pointer;margin-top:10px;
+    font-size:.98rem;font-weight:700;letter-spacing:.08em;
+    padding:15px 10px;cursor:pointer;
     text-decoration:none;
   }
   .rs-retry{
@@ -403,11 +403,9 @@
     <div class="rs-sec rs-advice" id="rs-advice"></div>
 
     <div class="rs-code-box">
-      <h3>結果コードをLINEで送ってね</h3>
-      <p>あなたのタイプに合わせた<br>「続きのアドバイス」をお届けします🌿</p>
-      <div class="code-chip" id="rs-code"></div>
-      <button class="btn-copy" onclick="app.copyCode()">結果コードをコピーする</button>
-      <a class="btn-line" id="btn-line" href="#" target="_blank" rel="noopener">LINEを開いて送る</a>
+      <h3>この診断には、続きがあります</h3>
+      <p>あなたのタイプに合わせた<br>「続きのアドバイス」はLINEでお届けします🌿</p>
+      <a class="btn-line" id="btn-line" href="#" target="_blank" rel="noopener">LINEで続きを受け取る</a>
     </div>
 
     <button class="rs-retry" onclick="app.reset()">もういちど診断する</button>
@@ -505,7 +503,7 @@ const TYPES = {
     advice:[
       "ふだんは気をつけているのに、あるきっかけでパーンと反動が来る…そんな波を感じていませんか?これは意志の弱さではなく、「我慢の張りつめ」がゆるんだ瞬間に食欲が一気に出る、とてもよくあるパターンです。",
       "だからこそ、削る・我慢するダイエットはいちばん相性が悪いタイプ。まずは3食をしっかり食べて「張りつめ」自体をなくすことが、遠回りに見えて実はいちばんの近道です。",
-      "実はこのタイプ、<span class='yoin'>朝ごはんの「あるもの」を変えるだけで反動の波がすっと落ち着きやすい</span>のですが…その続きは、LINEで結果コードを送ってくれた方にお伝えしますね。"
+      "実はこのタイプ、<span class='yoin'>朝ごはんの「あるもの」を変えるだけで反動の波がすっと落ち着きやすい</span>のですが…その続きは、LINEでお伝えしますね。"
     ]
   },
   kokoro: {
@@ -523,7 +521,7 @@ const TYPES = {
     advice:[
       "誰かが食べていると自分も。お皿にあるとつい全部。一度食べ始めると止まらない…。「はずみ」で食べる場面が多いタイプです。これは環境や場面のスイッチに反応しているだけで、意志の問題ではありません。",
       "ポイントは、我慢で戦わないこと。スイッチが入る前の「空腹をためすぎない仕組み」をつくれば、はずみ食べは自然と減っていきます。そのためにも3食はしっかりと。",
-      "具体的には、<span class='yoin'>あなたのスイッチがどこにあるかで対策が変わる</span>ので…結果コードをLINEで送ってもらえたら、あなた用の整え方をお返ししますね。"
+      "具体的には、<span class='yoin'>あなたのスイッチがどこにあるかで対策が変わる</span>ので…スイッチの見つけ方は、LINEでお伝えしますね。"
     ]
   },
   antenna: {
@@ -541,7 +539,7 @@ const TYPES = {
     advice:[
       "食事量に気をつけて、太りそうなものは避けて…とても意識高く頑張れているタイプです。ただ、その「セーブする力」に頼りすぎると、年齢とともに代謝が落ちたとき、頑張っているのに減らない…という壁に当たりやすいんです。",
       "50代からのダイエットは、削る勝負ではなく「食べて代謝を育てる」勝負。せっかくの頑張れる力は、我慢ではなく「何をしっかり食べるか」に向けるほうが、ずっと結果につながります。",
-      "まず見直したいのは、<span class='yoin'>今いちばん「削りすぎている栄養素」</span>。あなたのタイプで多い、意外なアレなのですが…気になったら結果コードをLINEで送ってくださいね。"
+      "まず見直したいのは、<span class='yoin'>今いちばん「削りすぎている栄養素」</span>。あなたのタイプで多い、意外なアレなのですが…気になったら、LINEで聞いてくださいね。"
     ]
   },
   yuragi: {
@@ -550,7 +548,7 @@ const TYPES = {
     advice:[
       "大きく乱れているわけではないけれど、気分や場面によって「ゆらぐ日」がある…そんなバランス型です。実はこの段階の方がいちばん伸びしろが大きく、少しの調整でスルッと変わりやすいタイプ。",
       "だからこそ、今のうちに「ゆらいだ日でもリカバリーできる食べ方」を身につけておくと、この先ずっとラクになります。もちろん我慢や運動は必要ありません。",
-      "あなたの場合、<span class='yoin'>ゆらぎが出やすい「時間帯」に合わせたひと工夫</span>がとても効くのですが…その見つけ方は、LINEで結果コードを送ってくれた方にお届けしますね。"
+      "あなたの場合、<span class='yoin'>ゆらぎが出やすい「時間帯」に合わせたひと工夫</span>がとても効くのですが…その見つけ方は、LINEでお届けしますね。"
     ]
   },
   odayaka: {
@@ -559,7 +557,7 @@ const TYPES = {
     advice:[
       "食欲の波も、気分による食べすぎも少なく、とても落ち着いた食べ方ができているタイプです。まずはその状態に自信を持ってくださいね。",
       "もし「それでも痩せにくい」と感じているなら、原因は食べグセではなく、食事の「中身のバランス」や代謝の側にある可能性が高いです。ここは自己流だと見つけにくいポイント。",
-      "実際、このタイプの方は<span class='yoin'>「量ではなく組み合わせ」をほんの少し変えるだけ</span>で動き出すことが多いんです。どこを変えるかは人それぞれなので…よければLINEで結果コードを送ってください。"
+      "実際、このタイプの方は<span class='yoin'>「量ではなく組み合わせ」をほんの少し変えるだけ</span>で動き出すことが多いんです。どこを変えるかは人それぞれなので…よければ、LINEで続きを受け取ってくださいね。"
     ]
   }
 };
@@ -688,12 +686,9 @@ const app = {
   showResult(){
     const s = this.score();
     const type = this.typeOf(s);
-    const code = `R${s.crB}-U${s.ueB}-E${s.eeB}-P${s.pfsB}`;
-    this._codeText = `食べグセ診断🌿【${type.name}】${code}`;
 
     document.getElementById('rs-type').textContent = type.name;
     document.getElementById('rs-catch').textContent = type.catch;
-    document.getElementById('rs-code').textContent = this._codeText;
     document.getElementById('btn-line').href = LINE_URL;
 
     const BANDLBL = {1:"低め",2:"中くらい",3:"高め"};
@@ -720,20 +715,6 @@ const app = {
       type.advice.map(p=>`<p>${p}</p>`).join("");
 
     this.show('scr-result');
-  },
-
-  copyCode(){
-    const t = this._codeText || "";
-    const done = ()=>{ const el=document.getElementById('toast');
-      el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),1800); };
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(t).then(done).catch(()=>{ this._fallbackCopy(t); done(); });
-    } else { this._fallbackCopy(t); done(); }
-  },
-  _fallbackCopy(t){
-    const ta=document.createElement('textarea');
-    ta.value=t; document.body.appendChild(ta);
-    ta.select(); document.execCommand('copy'); ta.remove();
   },
 
   reset(){
