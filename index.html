@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>わたしの食べグセ診断|3食しっかり食べて痩せたいあなたへ</title>
+<meta name="description" content="エビデンスのある2つの食行動チェックで、あなたの「食べグセ」タイプを診断します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-deep:#24412e;
+    --green:#3c6647;
+    --green-soft:#e8efe6;
+    --gold:#b3924f;
+    --gold-soft:#e9ddc2;
+    --cream:#faf7f0;
+    --paper:#fffdf8;
+    --ink:#33352f;
+    --ink-soft:#6f7268;
+    --serif:'Shippori Mincho',serif;
+    --sans:'Zen Kaku Gothic New',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{font-size:16px;}
+  body{
+    font-family:var(--sans);
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.7;
+    min-height:100dvh;
+  }
+  .wrap{
+    max-width:440px;
+    margin:0 auto;
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+    padding:0 20px;
+    position:relative;
+  }
+  .screen{display:none;flex:1;flex-direction:column;animation:fadein .45s ease;}
+  .screen.active{display:flex;}
+  @keyframes fadein{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+  /* ---------- opening ---------- */
+  .op{justify-content:center;text-align:center;padding:48px 0 40px;}
+  .op-frame{
+    background:var(--paper);
+    border:1px solid var(--gold-soft);
+    border-radius:18px;
+    padding:44px 26px 36px;
+    box-shadow:0 10px 30px rgba(60,80,55,.08);
+    position:relative;
+  }
+  .op-frame::before{
+    content:"";position:absolute;inset:8px;
+    border:1px solid var(--gold-soft);border-radius:12px;pointer-events:none;
+  }
+  .op-eyebrow{
+    font-family:var(--serif);
+    color:var(--gold);
+    font-size:.8rem;
+    letter-spacing:.35em;
+    margin-bottom:14px;
+  }
+  .op-title{
+    font-family:var(--serif);
+    font-size:1.75rem;
+    font-weight:700;
+    color:var(--green-deep);
+    letter-spacing:.08em;
+    line-height:1.5;
+    margin-bottom:6px;
+  }
+  .op-sub{
+    font-family:var(--serif);
+    color:var(--green);
+    font-size:.85rem;
+    letter-spacing:.04em;
+    white-space:nowrap;
+    margin-bottom:22px;
+  }
+  .op-lead{
+    font-size:.9rem;
+    color:var(--ink-soft);
+    text-align:left;
+    margin:0 auto 26px;
+    max-width:310px;
+  }
+  .op-lead strong{color:var(--green-deep);font-weight:700;}
+  .op-meta{
+    display:flex;justify-content:center;gap:10px;
+    margin-bottom:26px;flex-wrap:wrap;
+  }
+  .op-meta span{
+    font-size:.78rem;color:var(--green);
+    background:var(--green-soft);
+    border-radius:999px;padding:5px 14px;
+  }
+  .leaf{color:var(--gold);font-size:1.05rem;letter-spacing:.4em;margin-bottom:10px;}
+
+  .btn-main{
+    font-family:var(--serif);
+    display:block;width:100%;
+    background:var(--green-deep);
+    color:#fdfbf5;border:none;
+    font-size:1.05rem;font-weight:600;letter-spacing:.15em;
+    padding:17px 10px;border-radius:999px;
+    cursor:pointer;
+    box-shadow:0 6px 16px rgba(36,65,46,.28);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-main:active{transform:scale(.97);box-shadow:0 3px 8px rgba(36,65,46,.25);}
+  .op-note{font-size:.72rem;color:var(--ink-soft);margin-top:16px;}
+
+  /* ---------- question ---------- */
+  .q-head{padding-top:22px;}
+  .q-part{
+    font-family:var(--serif);
+    font-size:.78rem;color:var(--gold);
+    letter-spacing:.25em;text-align:center;margin-bottom:10px;
+  }
+  .bar{
+    height:6px;background:#e7e2d5;border-radius:999px;overflow:hidden;
+  }
+  .bar-fill{
+    height:100%;width:0%;
+    background:linear-gradient(90deg,var(--green) 0%,var(--gold) 100%);
+    border-radius:999px;transition:width .35s ease;
+  }
+  .q-count{
+    display:flex;justify-content:space-between;
+    font-size:.75rem;color:var(--ink-soft);margin-top:7px;
+  }
+  .q-body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 0 8px;}
+  .q-no{
+    font-family:var(--serif);
+    color:var(--gold);font-size:.85rem;letter-spacing:.2em;
+    margin-bottom:10px;
+  }
+  .q-text{
+    font-family:var(--serif);
+    font-size:1.22rem;font-weight:600;color:var(--green-deep);
+    line-height:1.75;margin-bottom:30px;min-height:4.6em;
+  }
+  .choices{display:flex;flex-direction:column;gap:12px;}
+  .choice{
+    font-family:var(--sans);
+    background:var(--paper);
+    border:1.5px solid #ded8c8;
+    border-radius:14px;
+    padding:15px 18px;
+    font-size:.98rem;font-weight:500;color:var(--ink);
+    text-align:left;cursor:pointer;
+    display:flex;align-items:center;gap:12px;
+    transition:border-color .15s,background .15s,transform .1s;
+  }
+  .choice .dot{
+    flex:none;width:20px;height:20px;border-radius:50%;
+    border:2px solid #cfc8b4;
+    transition:border-color .15s,background .15s, box-shadow .15s;
+  }
+  .choice:active{transform:scale(.98);}
+  .choice.picked{
+    border-color:var(--green);
+    background:var(--green-soft);
+  }
+  .choice.picked .dot{
+    border-color:var(--green);
+    background:var(--green);
+    box-shadow:inset 0 0 0 4px var(--green-soft);
+  }
+  /* 8-step scale */
+  .scale-labels{
+    display:flex;justify-content:space-between;
+    font-size:.75rem;color:var(--ink-soft);margin-bottom:10px;
+  }
+  .scale{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+  }
+  .scale .choice{justify-content:center;padding:14px 4px;font-family:var(--serif);font-size:1.05rem;}
+  .q-foot{padding:14px 0 26px;}
+  .btn-back{
+    background:none;border:none;color:var(--ink-soft);
+    font-family:var(--sans);font-size:.85rem;cursor:pointer;
+    padding:8px 12px;
+  }
+  .btn-back::before{content:"‹ ";}
+  .btn-back:disabled{opacity:0;pointer-events:none;}
+
+  /* ---------- interstitial ---------- */
+  .inter{justify-content:center;text-align:center;}
+  .inter-card{
+    background:var(--paper);
+    border:1px solid var(--gold-soft);
+    border-radius:18px;padding:44px 26px;
+    box-shadow:0 10px 30px rgba(60,80,55,.08);
+  }
+  .inter-title{
+    font-family:var(--serif);font-size:1.3rem;font-weight:700;
+    color:var(--green-deep);margin:12px 0 14px;letter-spacing:.06em;
+  }
+  .inter-text{font-size:.9rem;color:var(--ink-soft);margin-bottom:28px;}
+
+  /* ---------- result ---------- */
+  .rs{padding:34px 0 40px;}
+  .rs-eyebrow{
+    font-family:var(--serif);text-align:center;
+    color:var(--gold);font-size:.8rem;letter-spacing:.35em;margin-bottom:12px;
+  }
+  .rs-card{
+    background:var(--paper);
+    border:1px solid var(--gold-soft);
+    border-radius:18px;
+    padding:34px 24px 28px;
+    box-shadow:0 10px 30px rgba(60,80,55,.08);
+    text-align:center;position:relative;margin-bottom:18px;
+  }
+  .rs-card::before{
+    content:"";position:absolute;inset:8px;
+    border:1px solid var(--gold-soft);border-radius:12px;pointer-events:none;
+  }
+  .rs-typelabel{
+    font-size:.78rem;color:var(--ink-soft);letter-spacing:.2em;margin-bottom:8px;
+  }
+  .rs-type{
+    font-family:var(--serif);
+    font-size:1.65rem;font-weight:700;color:var(--green-deep);
+    letter-spacing:.06em;line-height:1.4;margin-bottom:12px;
+  }
+  .rs-catch{
+    font-size:.9rem;color:var(--green);
+    font-weight:500;margin-bottom:4px;
+  }
+  .rs-sec{
+    background:var(--paper);
+    border:1px solid #e5dfd0;
+    border-radius:16px;padding:24px 20px;margin-bottom:18px;
+  }
+  .rs-sec h3{
+    font-family:var(--serif);
+    font-size:1rem;color:var(--green-deep);
+    letter-spacing:.12em;text-align:center;margin-bottom:18px;
+  }
+  .meter{margin-bottom:18px;}
+  .meter:last-child{margin-bottom:0;}
+  .meter-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;}
+  .meter-name{font-size:.88rem;font-weight:700;color:var(--ink);}
+  .meter-band{
+    font-family:var(--serif);
+    font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:999px;
+  }
+  .band-1{background:var(--green-soft);color:var(--green-deep);}
+  .band-2{background:#f3ecd9;color:#8a713a;}
+  .band-3{background:#f6e3dc;color:#9c5340;}
+  .meter-track{
+    position:relative;height:10px;border-radius:999px;overflow:hidden;
+    background:linear-gradient(90deg,#dbe6d6 0 33.4%,#ecdfbe 33.4% 66.7%,#eccfc2 66.7% 100%);
+  }
+  .meter-pin{
+    position:absolute;top:50%;width:16px;height:16px;border-radius:50%;
+    background:var(--paper);border:3px solid var(--green-deep);
+    transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(0,0,0,.25);
+  }
+  .meter-note{font-size:.76rem;color:var(--ink-soft);margin-top:5px;}
+  .rs-advice p{font-size:.92rem;margin-bottom:14px;}
+  .rs-advice p:last-child{margin-bottom:0;}
+  .rs-advice .yoin{
+    font-family:var(--serif);
+    color:var(--green-deep);font-weight:600;
+  }
+  .rs-code-box{
+    background:var(--green-deep);
+    border-radius:16px;padding:26px 20px;text-align:center;
+    color:#f4f0e4;margin-bottom:18px;
+  }
+  .rs-code-box h3{
+    font-family:var(--serif);font-size:1rem;letter-spacing:.12em;margin-bottom:8px;color:#fdfbf5;
+  }
+  .rs-code-box p{font-size:.83rem;opacity:.9;margin-bottom:16px;}
+  .code-chip{
+    font-family:var(--serif);
+    display:inline-block;background:rgba(255,255,255,.12);
+    border:1px dashed rgba(233,221,194,.7);
+    border-radius:10px;padding:12px 18px;
+    font-size:1rem;letter-spacing:.05em;margin-bottom:16px;
+    word-break:break-all;
+  }
+  .btn-copy{
+    font-family:var(--sans);
+    display:block;width:100%;
+    background:var(--gold);color:#fff;
+    border:none;border-radius:999px;
+    font-size:.98rem;font-weight:700;letter-spacing:.08em;
+    padding:15px 10px;cursor:pointer;
+    transition:transform .15s ease;
+  }
+  .btn-copy:active{transform:scale(.97);}
+  .btn-line{
+    font-family:var(--sans);
+    display:block;width:100%;
+    background:#fff;color:var(--green-deep);
+    border:none;border-radius:999px;
+    font-size:.95rem;font-weight:700;letter-spacing:.08em;
+    padding:14px 10px;cursor:pointer;margin-top:10px;
+    text-decoration:none;
+  }
+  .rs-retry{
+    display:block;text-align:center;
+    font-size:.82rem;color:var(--ink-soft);
+    background:none;border:none;cursor:pointer;
+    margin:0 auto 26px;text-decoration:underline;
+    font-family:var(--sans);
+  }
+  .rs-src{
+    font-size:.66rem;color:#a3a496;line-height:1.6;
+    border-top:1px solid #e5dfd0;padding-top:14px;
+  }
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);
+    background:var(--ink);color:#fff;font-size:.85rem;
+    padding:11px 22px;border-radius:999px;opacity:0;
+    transition:opacity .3s,transform .3s;pointer-events:none;z-index:50;
+    white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ opening ============ -->
+  <section class="screen op active" id="scr-open">
+    <div class="op-frame">
+      <div class="leaf">❦</div>
+      <div class="op-eyebrow">TABEYASE CHECK</div>
+      <h1 class="op-title">わたしの<br>食べグセ診断</h1>
+      <p class="op-sub">― がんばらなくても痩せられる人へ ―</p>
+      <p class="op-lead">
+        「食べすぎちゃうのは、意志が弱いから」<br>
+        …実はそうじゃないんです。<br><br>
+        食行動は<strong>気持ち・環境・考え方</strong>など、たくさんの要因に影響されることがわかっています。<br>
+        研究で使われている2つのチェックで、あなたの<strong>「食べグセ」のタイプ</strong>を見てみましょう。
+      </p>
+      <div class="op-meta">
+        <span>全39問</span><span>約7分</span><span>直感でポチポチ答えてOK</span>
+      </div>
+      <button class="btn-main" onclick="app.start()">診断をはじめる</button>
+      <p class="op-note">※回答はどこにも送信されません。個人情報の入力もありません。</p>
+    </div>
+  </section>
+
+  <!-- ============ question ============ -->
+  <section class="screen" id="scr-q">
+    <div class="q-head">
+      <div class="q-part" id="q-part"></div>
+      <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+      <div class="q-count"><span id="q-count"></span><span id="q-rest"></span></div>
+    </div>
+    <div class="q-body">
+      <div class="q-no" id="q-no"></div>
+      <div class="q-text" id="q-text"></div>
+      <div id="q-choices"></div>
+    </div>
+    <div class="q-foot">
+      <button class="btn-back" id="btn-back" onclick="app.back()">ひとつ前にもどる</button>
+    </div>
+  </section>
+
+  <!-- ============ interstitial ============ -->
+  <section class="screen inter" id="scr-inter">
+    <div class="inter-card">
+      <div class="leaf">❦</div>
+      <div class="op-eyebrow">CHECK 1 完了</div>
+      <h2 class="inter-title">前半、おつかれさまでした</h2>
+      <p class="inter-text">
+        ここからは後半戦。<br>
+        「食べものの誘惑」にどのくらい心が動くか、<br>
+        21の質問でチェックしていきます。<br>
+        こちらも深く考えず、直感でどうぞ。
+      </p>
+      <button class="btn-main" onclick="app.startPart2()">後半へすすむ</button>
+    </div>
+  </section>
+
+  <!-- ============ result ============ -->
+  <section class="screen rs" id="scr-result">
+    <div class="rs-eyebrow">RESULT</div>
+    <div class="rs-card">
+      <div class="leaf">❦</div>
+      <div class="rs-typelabel">あなたの食べグセタイプは…</div>
+      <div class="rs-type" id="rs-type"></div>
+      <div class="rs-catch" id="rs-catch"></div>
+    </div>
+
+    <div class="rs-sec">
+      <h3>― 4つの食べグセ指標 ―</h3>
+      <div id="rs-meters"></div>
+    </div>
+
+    <div class="rs-sec rs-advice" id="rs-advice"></div>
+
+    <div class="rs-code-box">
+      <h3>結果コードをLINEで送ってね</h3>
+      <p>あなたのタイプに合わせた<br>「続きのアドバイス」をお届けします🌿</p>
+      <div class="code-chip" id="rs-code"></div>
+      <button class="btn-copy" onclick="app.copyCode()">結果コードをコピーする</button>
+      <a class="btn-line" id="btn-line" href="#" target="_blank" rel="noopener">LINEを開いて送る</a>
+    </div>
+
+    <button class="rs-retry" onclick="app.reset()">もういちど診断する</button>
+
+    <div class="rs-src">
+      本診断は以下の学術尺度に基づいています(判定基準は原版のまま、設問の言い回しのみ調整)。<br>
+      ①Three-Factor Eating Questionnaire R18:Stunkard AJ &amp; Messick S (1985) J Psychosom Res / de Lauzon B et al. (2004) J Nutr<br>
+      ②The Power of Food Scale:Lowe MR et al. (2009) Appetite / Cappelleri JC et al. (2009) Int J Obes / 日本語版:高山直子・西川一二 (2018) 四国大学紀要
+    </div>
+  </section>
+
+</div>
+<div class="toast" id="toast">コピーしました</div>
+
+<script>
+/* =========================================================
+   設定:LINEのURL(よしみさんの公式LINEのURLに差し替え)
+========================================================= */
+const LINE_URL = "https://lin.ee/XXXXXXX";
+
+/* =========================================================
+   診断① TFEQ-R18(18問)
+   選択肢は 1〜4点(Q14〜17は個別選択肢、Q18のみ1〜8点)
+   採点:CR=Q2,11,12,15,16,18 ÷28 / UE=Q1,4,5,7,8,9,13,14,17 ÷36 / EE=Q3,6,10 ÷12
+========================================================= */
+const CH4 = ["ぜんぜんない","あまりない","ややある","かなりある"];
+const Q1LIST = [
+  {t:"いい匂いをかぐと、食べたばかりでも「また食べたいな」って思っちゃう。", c:CH4},
+  {t:"太らないように、食べる量を少なめにするようにしている。", c:["ぜんぜんしてない","あまりしてない","わりとしてる","かなりしてる"]},
+  {t:"不安な気持ちになると、つい何か食べちゃう。", c:CH4},
+  {t:"食べ始めると、止まらなくなることがある。", c:CH4},
+  {t:"誰かが食べていると、自分も食べたくなっちゃう。", c:CH4},
+  {t:"気分が落ち込むと、食べすぎちゃうことがある。", c:CH4},
+  {t:"おいしそうなごちそうを見ると、すぐ食べたくなってしまう。", c:CH4},
+  {t:"お腹が「底なし」みたいに空くなぁ、と感じることがある。", c:CH4},
+  {t:"お腹が空いてなくても、お皿にあるとつい全部食べちゃう。", c:CH4},
+  {t:"さみしい気持ちのとき、食べることでホッとすることがある。", c:CH4},
+  {t:"体重が増えないように、食事をひかえめにしている。", c:["ぜんぜんしてない","あまりしてない","わりとしてる","かなりしてる"]},
+  {t:"太りそうなものは、あえて食べないようにしている。", c:["ぜんぜんしてない","あまりしてない","わりとしてる","かなりしてる"]},
+  {t:"いつでも何か食べられちゃうくらい、しょっちゅうお腹が空く。", c:CH4},
+  {t:"お腹が空くのは、どんなタイミングが多い?", c:["食事の時間だけ","たまに、食事の間にも","よく、食事の間にも","ほとんどいつも"]},
+  {t:"つい食べたくなるものを「買い置きしない」ようにしてる?", c:["ほとんどしない","あまりしない","わりとしてる","ほぼいつもしてる"]},
+  {t:"「食べたい量より少なめに」を意識することはある?", c:["まずしない","ややある","よくある","すごくよくある"]},
+  {t:"お腹が空いてなくても「ドカ食い」しちゃうこと、ある?", c:["まったくない","まれにある","ときどきある","週1回以上ある"]},
+];
+// Q18: 1〜8点
+const Q18 = {
+  t:"いまのあなたの「食事セーブ度」は、どのくらい?",
+  min:"1 = まったく制限してない", max:"8 = 完全に制限してる"
+};
+const CR_ITEMS = [2,11,12,15,16,18];        // ÷28(高いほどいい)
+const UE_ITEMS = [1,4,5,7,8,9,13,14,17];    // ÷36(低いほどいい)
+const EE_ITEMS = [3,6,10];                   // ÷12(低いほどいい)
+
+/* =========================================================
+   診断② PFS(21問・5択)
+   採点対象:2,4,7,9,12,13を除く15項目
+   FA=15,14,20,10,18 / FP=6,5,11,16,21 / FT=19,3,17,1,8(各平均、総合=15項目平均)
+========================================================= */
+const CH5 = ["あてはまらない","すこしあてはまる","まあまああてはまる","かなりあてはまる","めちゃくちゃあてはまる"];
+const Q2LIST = [
+  "お腹が空いてないときも、気づくと食べもののことを考えてることがある。",
+  "目の前においしいごはんが並んでいて「待ってね」と言われたら、待つのはかなりツラい。",
+  "なによりも、食べることがいちばんの楽しみ。",
+  "私にとって食べものは、お酒がやめられない人にとってのお酒みたいな存在だと思う。",
+  "好物を見たり匂いをかいだりすると、ちょっと食べたくてたまらなくなる。",
+  "近くに高カロリーの好物があると、味見せずにはいられない。",
+  "「今日はあとで何を食べようかな」としょっちゅう考えている。",
+  "食べものに振り回されている自分に、こわくなることがある。",
+  "好物を味わっているとき、たまらない幸せを感じる。",
+  "おいしいものが手に入るとわかったら、「ちょっと食べたい」と思わずにいられない。",
+  "体に良くないとわかっていても、おいしすぎて食べちゃうものがある。",
+  "CMやSNSでおいしそうなものを見ると、食べたくなっちゃう。",
+  "食べものを選んでいるというより、食べものに操られている気がする。",
+  "好物は、食べる前からワクワクが止まらない。",
+  "おいしいものを食べるときは、その味わいに集中してたっぷり楽しむ。",
+  "はっきりした理由もなく、突然「何か食べたい!」の波がくることがある。",
+  "たぶん私は、人よりずっと「食べること」を楽しんでいると思う。",
+  "おいしいごはんの話を聞いていると、自分も何か食べたくなってくる。",
+  "気づけば、食べもののことをずいぶん気にかけているみたい。",
+  "食べものがおいしいかどうかは、私にとってすごく大事なこと。",
+  "好物を目の前にすると、口の中がじゅわっとしてくる。",
+];
+const FA_ITEMS = [15,14,20,10,18];
+const FP_ITEMS = [6,5,11,16,21];
+const FT_ITEMS = [19,3,17,1,8];
+
+/* =========================================================
+   タイプ定義(演出レイヤー。判定は因子スコアのまま)
+========================================================= */
+const TYPES = {
+  hando: {
+    name:"ためこみ反動タイプ",
+    catch:"ふだん我慢 → スイッチが入るとドカン、の波がある",
+    advice:[
+      "ふだんは気をつけているのに、あるきっかけでパーンと反動が来る…そんな波を感じていませんか?これは意志の弱さではなく、「我慢の張りつめ」がゆるんだ瞬間に食欲が一気に出る、とてもよくあるパターンです。",
+      "だからこそ、削る・我慢するダイエットはいちばん相性が悪いタイプ。まずは3食をしっかり食べて「張りつめ」自体をなくすことが、遠回りに見えて実はいちばんの近道です。",
+      "実はこのタイプ、<span class='yoin'>朝ごはんの「あるもの」を変えるだけで反動の波がすっと落ち着きやすい</span>のですが…その続きは、LINEで結果コードを送ってくれた方にお伝えしますね。"
+    ]
+  },
+  kokoro: {
+    name:"こころ食べタイプ",
+    catch:"お腹よりも、気持ちが「食べたい」とつぶやいている",
+    advice:[
+      "落ち込んだとき、さみしいとき、モヤモヤしたとき…気づくと何か口にしている。それは「心が栄養を欲しているサイン」で、あなたがだらしないわけではまったくありません。",
+      "このタイプに食事制限は逆効果。食べる楽しみまで削ると、心の拠りどころがなくなってますます食に向かいます。3食をちゃんと食べて「安心の土台」をつくることがなにより大事。",
+      "そして実は、<span class='yoin'>心が求めているものを先回りして満たす「食べ方の順番」</span>があるんです。あなたの場合はとくに効果が出やすいはず…続きはLINEでどうぞ。"
+    ]
+  },
+  hazumi: {
+    name:"はずみ食べタイプ",
+    catch:"きっかけがあると、つい勢いで食べちゃう",
+    advice:[
+      "誰かが食べていると自分も。お皿にあるとつい全部。一度食べ始めると止まらない…。「はずみ」で食べる場面が多いタイプです。これは環境や場面のスイッチに反応しているだけで、意志の問題ではありません。",
+      "ポイントは、我慢で戦わないこと。スイッチが入る前の「空腹をためすぎない仕組み」をつくれば、はずみ食べは自然と減っていきます。そのためにも3食はしっかりと。",
+      "具体的には、<span class='yoin'>あなたのスイッチがどこにあるかで対策が変わる</span>ので…結果コードをLINEで送ってもらえたら、あなた用の整え方をお返ししますね。"
+    ]
+  },
+  antenna: {
+    name:"誘惑アンテナタイプ",
+    catch:"おいしいものセンサーがとっても高性能",
+    advice:[
+      "おいしそうな匂い、SNSのグルメ写真、コンビニの新作…あなたのアンテナはとても敏感。実はこれ、「食を楽しむ感性が豊か」ということでもあり、悪いことばかりではないんです。",
+      "ただ、今の時代はどこにでも誘惑がある環境。感性が豊かな人ほど「我慢」で戦うと消耗します。アンテナはそのままに、キャッチしたあとの行動だけ変えるのが正解。",
+      "そのカギになるのが、<span class='yoin'>誘惑を感じたときの「3秒の置きかえ」</span>。これを知っているかどうかで大きく差がつくのですが…続きはLINEでお伝えしますね。"
+    ]
+  },
+  ganbari: {
+    name:"がんばり我慢タイプ",
+    catch:"意識高く食事をセーブ。でも、少し張りつめ気味かも",
+    advice:[
+      "食事量に気をつけて、太りそうなものは避けて…とても意識高く頑張れているタイプです。ただ、その「セーブする力」に頼りすぎると、年齢とともに代謝が落ちたとき、頑張っているのに減らない…という壁に当たりやすいんです。",
+      "50代からのダイエットは、削る勝負ではなく「食べて代謝を育てる」勝負。せっかくの頑張れる力は、我慢ではなく「何をしっかり食べるか」に向けるほうが、ずっと結果につながります。",
+      "まず見直したいのは、<span class='yoin'>今いちばん「削りすぎている栄養素」</span>。あなたのタイプで多い、意外なアレなのですが…気になったら結果コードをLINEで送ってくださいね。"
+    ]
+  },
+  yuragi: {
+    name:"ゆらぎ調整タイプ",
+    catch:"ふだんは安定。でも、ゆらぐ日がちょこちょこある",
+    advice:[
+      "大きく乱れているわけではないけれど、気分や場面によって「ゆらぐ日」がある…そんなバランス型です。実はこの段階の方がいちばん伸びしろが大きく、少しの調整でスルッと変わりやすいタイプ。",
+      "だからこそ、今のうちに「ゆらいだ日でもリカバリーできる食べ方」を身につけておくと、この先ずっとラクになります。もちろん我慢や運動は必要ありません。",
+      "あなたの場合、<span class='yoin'>ゆらぎが出やすい「時間帯」に合わせたひと工夫</span>がとても効くのですが…その見つけ方は、LINEで結果コードを送ってくれた方にお届けしますね。"
+    ]
+  },
+  odayaka: {
+    name:"おだやか安定タイプ",
+    catch:"食べグセの乱れは少なめ。とてもいい状態",
+    advice:[
+      "食欲の波も、気分による食べすぎも少なく、とても落ち着いた食べ方ができているタイプです。まずはその状態に自信を持ってくださいね。",
+      "もし「それでも痩せにくい」と感じているなら、原因は食べグセではなく、食事の「中身のバランス」や代謝の側にある可能性が高いです。ここは自己流だと見つけにくいポイント。",
+      "実際、このタイプの方は<span class='yoin'>「量ではなく組み合わせ」をほんの少し変えるだけ</span>で動き出すことが多いんです。どこを変えるかは人それぞれなので…よければLINEで結果コードを送ってください。"
+    ]
+  }
+};
+
+/* =========================================================
+   アプリ本体
+========================================================= */
+const app = {
+  answers1: Array(18).fill(null),  // 1〜4(Q18は1〜8)
+  answers2: Array(21).fill(null),  // 1〜5
+  part: 1,
+  idx: 0,
+  TOTAL: 39,
+
+  show(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    const el = document.getElementById(id);
+    el.classList.remove('active'); void el.offsetWidth; // restart animation
+    el.classList.add('active');
+    window.scrollTo(0,0);
+  },
+
+  start(){ this.part=1; this.idx=0; this.show('scr-q'); this.render(); },
+  startPart2(){ this.part=2; this.idx=0; this.show('scr-q'); this.render(); },
+
+  render(){
+    const isP1 = this.part===1;
+    const done = isP1 ? this.idx : 18 + this.idx;
+    document.getElementById('q-part').textContent = isP1 ? "CHECK 1 / 食べグセの土台" : "CHECK 2 / 誘惑アンテナ";
+    document.getElementById('bar-fill').style.width = (done/this.TOTAL*100)+"%";
+    document.getElementById('q-count').textContent = `Q${done+1} / ${this.TOTAL}`;
+    document.getElementById('q-rest').textContent = `あと${this.TOTAL-done}問`;
+    document.getElementById('q-no').textContent = isP1 ? `第1診断 ${this.idx+1}問目` : `第2診断 ${this.idx+1}問目`;
+
+    const box = document.getElementById('q-choices');
+    box.innerHTML = "";
+
+    if(isP1 && this.idx===17){
+      // Q18: 8段階
+      document.getElementById('q-text').textContent = Q18.t;
+      const lab = document.createElement('div');
+      lab.className="scale-labels";
+      lab.innerHTML = `<span>${Q18.min}</span><span>${Q18.max}</span>`;
+      box.appendChild(lab);
+      const grid = document.createElement('div');
+      grid.className="scale";
+      for(let v=1;v<=8;v++){
+        const b=document.createElement('button');
+        b.className="choice"+(this.answers1[17]===v?" picked":"");
+        b.textContent=v;
+        b.onclick=()=>this.pick(v,b);
+        grid.appendChild(b);
+      }
+      box.appendChild(grid);
+    } else {
+      const q = isP1 ? Q1LIST[this.idx] : {t:Q2LIST[this.idx], c:CH5};
+      document.getElementById('q-text').textContent = q.t;
+      const wrap=document.createElement('div');
+      wrap.className="choices";
+      const cur = isP1 ? this.answers1[this.idx] : this.answers2[this.idx];
+      q.c.forEach((label,i)=>{
+        const b=document.createElement('button');
+        b.className="choice"+(cur===i+1?" picked":"");
+        b.innerHTML=`<span class="dot"></span><span>${label}</span>`;
+        b.onclick=()=>this.pick(i+1,b);
+        wrap.appendChild(b);
+      });
+      box.appendChild(wrap);
+    }
+    document.getElementById('btn-back').disabled = (this.part===1 && this.idx===0);
+  },
+
+  pick(v, btn){
+    if(this._lock) return;
+    this._lock = true;
+    btn.parentElement.querySelectorAll('.choice').forEach(c=>c.classList.remove('picked'));
+    btn.classList.add('picked');
+    if(this.part===1) this.answers1[this.idx]=v; else this.answers2[this.idx]=v;
+    setTimeout(()=>{ this._lock=false; this.next(); }, 260);
+  },
+
+  next(){
+    if(this.part===1){
+      if(this.idx<17){ this.idx++; this.render(); }
+      else this.show('scr-inter');
+    } else {
+      if(this.idx<20){ this.idx++; this.render(); }
+      else this.showResult();
+    }
+  },
+
+  back(){
+    if(this.idx>0){ this.idx--; this.render(); }
+    else if(this.part===2){ this.part=1; this.idx=17; this.render(); }
+  },
+
+  /* ---------- 採点(原版ロジックそのまま) ---------- */
+  score(){
+    const a1=this.answers1, a2=this.answers2;
+    const sum=(items,arr)=>items.reduce((s,n)=>s+arr[n-1],0);
+    const cr = sum(CR_ITEMS,a1)/28;
+    const ue = sum(UE_ITEMS,a1)/36;
+    const ee = sum(EE_ITEMS,a1)/12;
+    const fa = sum(FA_ITEMS,a2)/5;
+    const fp = sum(FP_ITEMS,a2)/5;
+    const ft = sum(FT_ITEMS,a2)/5;
+    const pfs = (sum(FA_ITEMS,a2)+sum(FP_ITEMS,a2)+sum(FT_ITEMS,a2))/15;
+    const band01 = v => v<=0.33?1 : v<=0.66?2 : 3;
+    const band5  = v => v<2.5?1 : v<3.5?2 : 3;
+    return {
+      cr, ue, ee, fa, fp, ft, pfs,
+      crB:band01(cr), ueB:band01(ue), eeB:band01(ee), pfsB:band5(pfs)
+    };
+  },
+
+  typeOf(s){
+    if(s.ueB===3 && s.eeB===3) return TYPES.hando;
+    if(s.eeB===3) return TYPES.kokoro;
+    if(s.ueB===3) return TYPES.hazumi;
+    if(s.pfsB===3) return TYPES.antenna;
+    if(s.crB===3) return TYPES.ganbari;
+    if(s.ueB===2 || s.eeB===2 || s.pfsB===2) return TYPES.yuragi;
+    return TYPES.odayaka;
+  },
+
+  showResult(){
+    const s = this.score();
+    const type = this.typeOf(s);
+    const code = `R${s.crB}-U${s.ueB}-E${s.eeB}-P${s.pfsB}`;
+    this._codeText = `食べグセ診断🌿【${type.name}】${code}`;
+
+    document.getElementById('rs-type').textContent = type.name;
+    document.getElementById('rs-catch').textContent = type.catch;
+    document.getElementById('rs-code').textContent = this._codeText;
+    document.getElementById('btn-line').href = LINE_URL;
+
+    const BANDLBL = {1:"低め",2:"中くらい",3:"高め"};
+    const meters = [
+      {name:"セーブ力", note:"意識して食事をコントロールする力(高いほど◎)", v:s.cr, min:0, max:1, band:s.crB},
+      {name:"つられ食べ度", note:"勢いや場面につられて食べる傾向(低いほど◎)", v:s.ue, min:0, max:1, band:s.ueB},
+      {name:"きもち食べ度", note:"気分の浮き沈みで食べたくなる傾向(低いほど◎)", v:s.ee, min:0, max:1, band:s.eeB},
+      {name:"誘惑アンテナ度", note:"食べものの誘惑への感受性(低いほど◎)", v:s.pfs, min:1, max:5, band:s.pfsB},
+    ];
+    document.getElementById('rs-meters').innerHTML = meters.map(m=>{
+      const pct = Math.min(96, Math.max(4, (m.v-m.min)/(m.max-m.min)*100));
+      return `<div class="meter">
+        <div class="meter-head">
+          <span class="meter-name">${m.name}</span>
+          <span class="meter-band band-${m.band}">${BANDLBL[m.band]}</span>
+        </div>
+        <div class="meter-track"><div class="meter-pin" style="left:${pct}%"></div></div>
+        <div class="meter-note">${m.note}</div>
+      </div>`;
+    }).join("");
+
+    document.getElementById('rs-advice').innerHTML =
+      `<h3>― あなたへのひとこと ―</h3>` +
+      type.advice.map(p=>`<p>${p}</p>`).join("");
+
+    this.show('scr-result');
+  },
+
+  copyCode(){
+    const t = this._codeText || "";
+    const done = ()=>{ const el=document.getElementById('toast');
+      el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),1800); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(done).catch(()=>{ this._fallbackCopy(t); done(); });
+    } else { this._fallbackCopy(t); done(); }
+  },
+  _fallbackCopy(t){
+    const ta=document.createElement('textarea');
+    ta.value=t; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove();
+  },
+
+  reset(){
+    this.answers1=Array(18).fill(null);
+    this.answers2=Array(21).fill(null);
+    this.part=1; this.idx=0;
+    this.show('scr-open');
+  }
+};
+window.app = app;
+</script>
+</body>
+</html>
