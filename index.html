@@ -10,15 +10,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --green-deep:#24412e;
-    --green:#3c6647;
-    --green-soft:#e8efe6;
-    --gold:#b3924f;
-    --gold-soft:#e9ddc2;
-    --cream:#faf7f0;
+    --green-deep:#3d642a;
+    --green:#679a43;
+    --green-bright:#7cb154;
+    --green-soft:#eaf3dc;
+    --gold:#d9a53c;
+    --gold-soft:#c9dfab;
+    --cream:#f2f7e8;
     --paper:#fffdf8;
-    --ink:#33352f;
-    --ink-soft:#6f7268;
+    --ink:#4b4d43;
+    --ink-soft:#7d8073;
     --serif:'Shippori Mincho',serif;
     --sans:'Zen Kaku Gothic New',sans-serif;
   }
@@ -26,11 +27,23 @@
   html{font-size:16px;}
   body{
     font-family:var(--sans);
-    background:var(--cream);
+    background:linear-gradient(180deg,#f6faee 0%,#e5f0d3 100%) fixed;
     color:var(--ink);
     line-height:1.7;
     min-height:100dvh;
   }
+  .photo{
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #fff;
+    box-shadow:0 6px 18px rgba(96,128,64,.22);
+    background:#f0f0ea;
+  }
+  .op-photo{width:132px;height:132px;object-position:50% 16%;display:block;margin:0 auto 16px;}
+  .q-avatar{width:64px;height:64px;object-position:50% 14%;display:block;margin:0 auto 10px;border-width:3px;}
+  .inter-photo{width:120px;height:120px;object-position:50% 14%;display:block;margin:0 auto 14px;}
+  .rs-photo{width:112px;height:112px;object-position:50% 16%;display:block;margin:0 auto 14px;}
+  .cta-photo{width:88px;height:88px;object-position:50% 14%;display:block;margin:0 auto 12px;border-color:rgba(255,255,255,.9);}
   .wrap{
     max-width:440px;
     margin:0 auto;
@@ -59,11 +72,17 @@
     border:1px solid var(--gold-soft);border-radius:12px;pointer-events:none;
   }
   .op-eyebrow{
-    font-family:var(--serif);
-    color:var(--gold);
+    font-family:var(--sans);
+    display:inline-block;
+    background:#fff;
+    border:1.5px solid var(--green);
+    color:var(--green-deep);
     font-size:.8rem;
-    letter-spacing:.35em;
-    margin-bottom:14px;
+    font-weight:700;
+    letter-spacing:.08em;
+    padding:5px 18px;
+    border-radius:999px;
+    margin-bottom:16px;
   }
   .op-title{
     font-family:var(--serif);
@@ -99,35 +118,35 @@
     background:var(--green-soft);
     border-radius:999px;padding:5px 14px;
   }
-  .leaf{color:var(--gold);font-size:1.05rem;letter-spacing:.4em;margin-bottom:10px;}
+  .leaf{font-size:1.15rem;margin-bottom:8px;}
 
   .btn-main{
     font-family:var(--serif);
     display:block;width:100%;
-    background:var(--green-deep);
-    color:#fdfbf5;border:none;
+    background:linear-gradient(180deg,#8cc262 0%,#69a344 100%);
+    color:#fff;border:none;
     font-size:1.05rem;font-weight:600;letter-spacing:.15em;
     padding:17px 10px;border-radius:999px;
     cursor:pointer;
-    box-shadow:0 6px 16px rgba(36,65,46,.28);
+    box-shadow:0 6px 16px rgba(96,140,60,.32);
     transition:transform .15s ease, box-shadow .15s ease;
   }
-  .btn-main:active{transform:scale(.97);box-shadow:0 3px 8px rgba(36,65,46,.25);}
+  .btn-main:active{transform:scale(.97);box-shadow:0 3px 8px rgba(96,140,60,.28);}
   .op-note{font-size:.72rem;color:var(--ink-soft);margin-top:16px;}
 
   /* ---------- question ---------- */
   .q-head{padding-top:22px;}
   .q-part{
-    font-family:var(--serif);
-    font-size:.78rem;color:var(--gold);
-    letter-spacing:.25em;text-align:center;margin-bottom:10px;
+    font-family:var(--sans);
+    font-size:.82rem;color:var(--green-deep);font-weight:700;
+    letter-spacing:.1em;text-align:center;margin-bottom:10px;
   }
   .bar{
-    height:6px;background:#e7e2d5;border-radius:999px;overflow:hidden;
+    height:7px;background:#fff;border:1px solid var(--gold-soft);border-radius:999px;overflow:hidden;
   }
   .bar-fill{
     height:100%;width:0%;
-    background:linear-gradient(90deg,var(--green) 0%,var(--gold) 100%);
+    background:linear-gradient(90deg,#a5d078 0%,var(--green-bright) 100%);
     border-radius:999px;transition:width .35s ease;
   }
   .q-count{
@@ -149,27 +168,28 @@
   .choice{
     font-family:var(--sans);
     background:var(--paper);
-    border:1.5px solid #ded8c8;
+    border:1.5px solid var(--gold-soft);
     border-radius:14px;
     padding:15px 18px;
     font-size:.98rem;font-weight:500;color:var(--ink);
     text-align:left;cursor:pointer;
     display:flex;align-items:center;gap:12px;
+    box-shadow:0 2px 6px rgba(120,150,90,.08);
     transition:border-color .15s,background .15s,transform .1s;
   }
   .choice .dot{
     flex:none;width:20px;height:20px;border-radius:50%;
-    border:2px solid #cfc8b4;
+    border:2px solid #c5d4ab;
     transition:border-color .15s,background .15s, box-shadow .15s;
   }
   .choice:active{transform:scale(.98);}
   .choice.picked{
-    border-color:var(--green);
+    border-color:var(--green-bright);
     background:var(--green-soft);
   }
   .choice.picked .dot{
-    border-color:var(--green);
-    background:var(--green);
+    border-color:var(--green-bright);
+    background:var(--green-bright);
     box-shadow:inset 0 0 0 4px var(--green-soft);
   }
   /* 8-step scale */
@@ -208,7 +228,7 @@
   .rs{padding:34px 0 40px;}
   .rs-eyebrow{
     font-family:var(--serif);text-align:center;
-    color:var(--gold);font-size:.8rem;letter-spacing:.35em;margin-bottom:12px;
+    color:var(--green-deep);font-size:1rem;font-weight:600;letter-spacing:.2em;margin-bottom:12px;
   }
   .rs-card{
     background:var(--paper);
@@ -252,12 +272,12 @@
     font-family:var(--serif);
     font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:999px;
   }
-  .band-1{background:var(--green-soft);color:var(--green-deep);}
-  .band-2{background:#f3ecd9;color:#8a713a;}
-  .band-3{background:#f6e3dc;color:#9c5340;}
+  .band-1{background:#e5f2d5;color:#4a7031;}
+  .band-2{background:#faf0d3;color:#a2792a;}
+  .band-3{background:#f9e3d9;color:#b0603f;}
   .meter-track{
     position:relative;height:10px;border-radius:999px;overflow:hidden;
-    background:linear-gradient(90deg,#dbe6d6 0 33.4%,#ecdfbe 33.4% 66.7%,#eccfc2 66.7% 100%);
+    background:linear-gradient(90deg,#ddedca 0 33.4%,#f6e9c4 33.4% 66.7%,#f2d9cd 66.7% 100%);
   }
   .meter-pin{
     position:absolute;top:50%;width:16px;height:16px;border-radius:50%;
@@ -272,14 +292,15 @@
     color:var(--green-deep);font-weight:600;
   }
   .rs-code-box{
-    background:var(--green-deep);
-    border-radius:16px;padding:26px 20px;text-align:center;
-    color:#f4f0e4;margin-bottom:18px;
+    background:linear-gradient(180deg,#8bc060 0%,#6aa544 100%);
+    border-radius:18px;padding:26px 20px;text-align:center;
+    color:#fff;margin-bottom:18px;
+    box-shadow:0 8px 20px rgba(96,140,60,.25);
   }
   .rs-code-box h3{
-    font-family:var(--serif);font-size:1rem;letter-spacing:.12em;margin-bottom:8px;color:#fdfbf5;
+    font-family:var(--serif);font-size:1.05rem;letter-spacing:.1em;margin-bottom:8px;color:#fff;
   }
-  .rs-code-box p{font-size:.83rem;opacity:.9;margin-bottom:16px;}
+  .rs-code-box p{font-size:.83rem;opacity:.95;margin-bottom:16px;}
   .code-chip{
     font-family:var(--serif);
     display:inline-block;background:rgba(255,255,255,.12);
@@ -301,11 +322,13 @@
   .btn-line{
     font-family:var(--sans);
     display:block;width:100%;
-    background:var(--gold);color:#fff;
+    background:linear-gradient(180deg,#f0c35e 0%,#d99b2f 100%);
+    color:#fff;
     border:none;border-radius:999px;
     font-size:.98rem;font-weight:700;letter-spacing:.08em;
     padding:15px 10px;cursor:pointer;
     text-decoration:none;
+    box-shadow:0 4px 12px rgba(160,120,40,.3);
   }
   .rs-retry{
     display:block;text-align:center;
@@ -334,8 +357,8 @@
   <!-- ============ opening ============ -->
   <section class="screen op active" id="scr-open">
     <div class="op-frame">
-      <div class="leaf">❦</div>
-      <div class="op-eyebrow">TABEYASE CHECK</div>
+      <div class="op-eyebrow">🌿 50代からの食べ痩せチェック</div>
+      <img class="photo op-photo" src="img/yubimigi.jpg" alt="よしみ">
       <h1 class="op-title">わたしの<br>食べグセ診断</h1>
       <p class="op-sub">― がんばらなくても痩せられる人へ ―</p>
       <p class="op-lead">
@@ -360,6 +383,7 @@
       <div class="q-count"><span id="q-count"></span><span id="q-rest"></span></div>
     </div>
     <div class="q-body">
+      <img class="photo q-avatar" id="q-avatar" src="img/yubihidari_face.jpg" alt="よしみ">
       <div class="q-no" id="q-no"></div>
       <div class="q-text" id="q-text"></div>
       <div id="q-choices"></div>
@@ -372,8 +396,8 @@
   <!-- ============ interstitial ============ -->
   <section class="screen inter" id="scr-inter">
     <div class="inter-card">
-      <div class="leaf">❦</div>
-      <div class="op-eyebrow">CHECK 1 完了</div>
+      <img class="photo inter-photo" src="img/OK.jpg" alt="よしみ">
+      <div class="op-eyebrow">🌿 前半クリア!</div>
       <h2 class="inter-title">前半、おつかれさまでした</h2>
       <p class="inter-text">
         ここからは後半戦。<br>
@@ -387,9 +411,9 @@
 
   <!-- ============ result ============ -->
   <section class="screen rs" id="scr-result">
-    <div class="rs-eyebrow">RESULT</div>
+    <div class="rs-eyebrow">― 診断結果 ―</div>
     <div class="rs-card">
-      <div class="leaf">❦</div>
+      <img class="photo rs-photo" src="img/odoroki.jpg" alt="よしみ">
       <div class="rs-typelabel">あなたの食べグセタイプは…</div>
       <div class="rs-type" id="rs-type"></div>
       <div class="rs-catch" id="rs-catch"></div>
@@ -403,6 +427,7 @@
     <div class="rs-sec rs-advice" id="rs-advice"></div>
 
     <div class="rs-code-box">
+      <img class="photo cta-photo" src="img/yubihidari_face.jpg" alt="よしみ">
       <h3>ここから先は、あなた専用です</h3>
       <p>読んで気になったこと、「私の場合はどうすればいい?」…<br>LINEで返信してもらえたら、直接お答えします🌿</p>
       <a class="btn-line" id="btn-line" href="#" target="_blank" rel="noopener">LINEでよしみに返信する</a>
@@ -596,11 +621,12 @@ const app = {
   render(){
     const isP1 = this.part===1;
     const done = isP1 ? this.idx : 18 + this.idx;
-    document.getElementById('q-part').textContent = isP1 ? "CHECK 1 / 食べグセの土台" : "CHECK 2 / 誘惑アンテナ";
+    document.getElementById('q-part').textContent = isP1 ? "診断① 食べグセの土台" : "診断② 誘惑アンテナ";
     document.getElementById('bar-fill').style.width = (done/this.TOTAL*100)+"%";
-    document.getElementById('q-count').textContent = `Q${done+1} / ${this.TOTAL}`;
+    document.getElementById('q-count').textContent = `${done+1}問目 / 全${this.TOTAL}問`;
     document.getElementById('q-rest').textContent = `あと${this.TOTAL-done}問`;
     document.getElementById('q-no').textContent = isP1 ? `第1診断 ${this.idx+1}問目` : `第2診断 ${this.idx+1}問目`;
+    document.getElementById('q-avatar').src = isP1 ? "img/yubihidari_face.jpg" : "img/udegumi_face.jpg";
 
     const box = document.getElementById('q-choices');
     box.innerHTML = "";
