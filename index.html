@@ -315,6 +315,7 @@
     font-family:var(--serif);font-size:1.05rem;letter-spacing:.1em;margin-bottom:8px;color:#fff;
   }
   .rs-code-box p{font-size:.83rem;opacity:.95;margin-bottom:16px;}
+  .rs-code-box .btn-note{font-size:.75rem;opacity:.92;margin:12px 0 0;}
   .code-chip{
     font-family:var(--serif);
     display:inline-block;background:rgba(255,255,255,.12);
@@ -443,7 +444,8 @@
     <div class="rs-code-box">
       <h3>ここから先は、あなた専用です</h3>
       <p>読んで気になったこと、「私の場合はどうすればいい?」…<br>LINEで返信してもらえたら、直接お答えします🌿</p>
-      <a class="btn-line" id="btn-line" href="#" target="_blank" rel="noopener">LINEでよしみに返信する</a>
+      <a class="btn-line" id="btn-line" href="#" target="_blank" rel="noopener" onclick="app.copyLineMsg()">LINEでよしみに返信する</a>
+      <p class="btn-note">ボタンを押すとメッセージが自動でコピーされます。<br>LINEの入力欄に「貼り付け」て送るだけでOK👌</p>
     </div>
 
     <button class="rs-retry" onclick="app.reset()">もういちど診断する</button>
@@ -456,7 +458,7 @@
   </section>
 
 </div>
-<div class="toast" id="toast">コピーしました</div>
+<div class="toast" id="toast">メッセージをコピーしました✨LINEで貼り付けて送ってね</div>
 
 <script>
 /* =========================================================
@@ -738,6 +740,7 @@ const app = {
     document.getElementById('rs-type').textContent = type.name;
     document.getElementById('rs-catch').textContent = type.catch;
     document.getElementById('btn-line').href = LINE_URL;
+    this._lineMsg = `食べグセ診断をやってみました🌿【${type.name}】でした!`;
 
     const BANDLBL = {1:"低め",2:"中くらい",3:"高め"};
     const meters = [
@@ -763,6 +766,25 @@ const app = {
       type.advice.map(p=>`<p>${p}</p>`).join("");
 
     this.show('scr-result');
+  },
+
+  copyLineMsg(){
+    const t = this._lineMsg || "";
+    const done = ()=>{
+      const el = document.getElementById('toast');
+      el.classList.add('show');
+      setTimeout(()=>el.classList.remove('show'), 2200);
+    };
+    const fallback = ()=>{
+      const ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); ta.remove();
+    };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(done).catch(()=>{ fallback(); done(); });
+      } else { fallback(); done(); }
+    }catch(e){ fallback(); done(); }
   },
 
   reset(){
