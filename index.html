@@ -32,18 +32,32 @@
     line-height:1.7;
     min-height:100dvh;
   }
-  .photo{
-    border-radius:50%;
-    object-fit:cover;
-    border:4px solid #fff;
-    box-shadow:0 6px 18px rgba(96,128,64,.22);
-    background:#f0f0ea;
+  .op-hero{
+    position:relative;
+    border-radius:14px 14px 0 0;
+    overflow:hidden;
+    margin:-36px -18px 18px;
   }
-  .op-photo{width:132px;height:132px;object-position:50% 16%;display:block;margin:0 auto 16px;}
-  .q-avatar{width:64px;height:64px;object-position:50% 14%;display:block;margin:0 auto 10px;border-width:3px;}
-  .inter-photo{width:120px;height:120px;object-position:50% 14%;display:block;margin:0 auto 14px;}
-  .rs-photo{width:112px;height:112px;object-position:50% 16%;display:block;margin:0 auto 14px;}
-  .cta-photo{width:88px;height:88px;object-position:50% 14%;display:block;margin:0 auto 12px;border-color:rgba(255,255,255,.9);}
+  .op-hero img{
+    display:block;width:100%;
+    aspect-ratio:1/1.08;
+    object-fit:cover;object-position:50% 12%;
+  }
+  .op-hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:84px;
+    background:linear-gradient(180deg,rgba(255,253,248,0) 0%,rgba(255,253,248,.92) 78%,#fffdf8 100%);
+  }
+  .op-hero .op-eyebrow{
+    position:absolute;top:12px;left:12px;margin:0;z-index:1;
+    box-shadow:0 2px 10px rgba(80,100,50,.18);
+  }
+  .rs-photo-wide{
+    display:block;width:100%;
+    aspect-ratio:16/10;
+    object-fit:cover;object-position:50% 24%;
+    border-radius:12px;
+    margin:0 auto 16px;
+  }
   .wrap{
     max-width:440px;
     margin:0 auto;
@@ -357,8 +371,10 @@
   <!-- ============ opening ============ -->
   <section class="screen op active" id="scr-open">
     <div class="op-frame">
-      <div class="op-eyebrow">🌿 50代からの食べ痩せチェック</div>
-      <img class="photo op-photo" src="img/yubimigi.jpg" alt="よしみ">
+      <div class="op-hero">
+        <img src="img/yubimigi_l.jpg" alt="よしみ">
+        <div class="op-eyebrow">🌿 50代からの食べ痩せチェック</div>
+      </div>
       <h1 class="op-title">わたしの<br>食べグセ診断</h1>
       <p class="op-sub">― がんばらなくても痩せられる人へ ―</p>
       <p class="op-lead">
@@ -383,7 +399,6 @@
       <div class="q-count"><span id="q-count"></span><span id="q-rest"></span></div>
     </div>
     <div class="q-body">
-      <img class="photo q-avatar" id="q-avatar" src="img/yubihidari_face.jpg" alt="よしみ">
       <div class="q-no" id="q-no"></div>
       <div class="q-text" id="q-text"></div>
       <div id="q-choices"></div>
@@ -396,7 +411,6 @@
   <!-- ============ interstitial ============ -->
   <section class="screen inter" id="scr-inter">
     <div class="inter-card">
-      <img class="photo inter-photo" src="img/OK.jpg" alt="よしみ">
       <div class="op-eyebrow">🌿 前半クリア!</div>
       <h2 class="inter-title">前半、おつかれさまでした</h2>
       <p class="inter-text">
@@ -413,7 +427,7 @@
   <section class="screen rs" id="scr-result">
     <div class="rs-eyebrow">― 診断結果 ―</div>
     <div class="rs-card">
-      <img class="photo rs-photo" src="img/odoroki.jpg" alt="よしみ">
+      <img class="rs-photo-wide" src="img/odoroki_l.jpg" alt="よしみ">
       <div class="rs-typelabel">あなたの食べグセタイプは…</div>
       <div class="rs-type" id="rs-type"></div>
       <div class="rs-catch" id="rs-catch"></div>
@@ -427,7 +441,6 @@
     <div class="rs-sec rs-advice" id="rs-advice"></div>
 
     <div class="rs-code-box">
-      <img class="photo cta-photo" src="img/yubihidari_face.jpg" alt="よしみ">
       <h3>ここから先は、あなた専用です</h3>
       <p>読んで気になったこと、「私の場合はどうすればいい?」…<br>LINEで返信してもらえたら、直接お答えします🌿</p>
       <a class="btn-line" id="btn-line" href="#" target="_blank" rel="noopener">LINEでよしみに返信する</a>
@@ -626,7 +639,6 @@ const app = {
     document.getElementById('q-count').textContent = `${done+1}問目 / 全${this.TOTAL}問`;
     document.getElementById('q-rest').textContent = `あと${this.TOTAL-done}問`;
     document.getElementById('q-no').textContent = isP1 ? `第1診断 ${this.idx+1}問目` : `第2診断 ${this.idx+1}問目`;
-    document.getElementById('q-avatar').src = isP1 ? "img/yubihidari_face.jpg" : "img/udegumi_face.jpg";
 
     const box = document.getElementById('q-choices');
     box.innerHTML = "";
