@@ -34,22 +34,35 @@
   }
   .op-hero{
     position:relative;
-    border-radius:14px 14px 0 0;
+    border-radius:16px;
     overflow:hidden;
-    margin:-36px -18px 18px;
+    margin:0 0 22px;
+    box-shadow:0 10px 26px rgba(60,80,55,.16);
+    background:#fff;
   }
   .op-hero img{
     display:block;width:100%;
-    aspect-ratio:1/1.08;
-    object-fit:cover;object-position:50% 12%;
+    aspect-ratio:4/5;
+    object-fit:cover;object-position:2% 12%;
+    transform:scale(1.55);
+    transform-origin:8% 10%;
   }
-  .op-hero::after{
-    content:"";position:absolute;left:0;right:0;bottom:0;height:84px;
-    background:linear-gradient(180deg,rgba(255,253,248,0) 0%,rgba(255,253,248,.92) 78%,#fffdf8 100%);
+  .fv-eyebrow{
+    font-family:var(--serif);
+    color:var(--gold);
+    font-weight:700;
+    font-size:1.05rem;
+    letter-spacing:.02em;
+    line-height:1.6;
+    margin-bottom:16px;
   }
-  .op-hero .op-eyebrow{
-    position:absolute;top:12px;left:12px;margin:0;z-index:1;
-    box-shadow:0 2px 10px rgba(80,100,50,.18);
+  .fv-catch{
+    font-family:var(--sans);
+    color:var(--ink);
+    font-weight:700;
+    font-size:.98rem;
+    line-height:1.75;
+    margin-bottom:22px;
   }
   .rs-photo-wide{
     display:block;width:100%;
@@ -100,12 +113,12 @@
   }
   .op-title{
     font-family:var(--serif);
-    font-size:1.75rem;
+    font-size:1.5rem;
     font-weight:700;
     color:var(--green-deep);
-    letter-spacing:.08em;
-    line-height:1.5;
-    margin-bottom:6px;
+    letter-spacing:.04em;
+    line-height:1.55;
+    margin-bottom:14px;
   }
   .op-sub{
     font-family:var(--serif);
@@ -372,22 +385,20 @@
   <!-- ============ opening ============ -->
   <section class="screen op active" id="scr-open">
     <div class="op-frame">
+      <p class="fv-eyebrow">50代から、<br>我慢せずにスッキリ!</p>
       <div class="op-hero">
-        <img src="img/yubimigi_l.jpg" alt="よしみ">
-        <div class="op-eyebrow">🌿 50代からの食べ痩せチェック</div>
+        <img src="img/apron_l.jpg" alt="よしみ">
       </div>
-      <h1 class="op-title">わたしの<br>食べグセ診断</h1>
-      <p class="op-sub">― がんばらなくても痩せられる人へ ―</p>
+      <h1 class="op-title">自分を知れば、<br>心も体も軽くなる。<br>食べグセ診断、はじめましょう</h1>
+      <p class="fv-catch">「意志が弱い」からじゃない。<br>あなたの「食べグセ」を暴く、無料診断!</p>
       <p class="op-lead">
-        「食べすぎちゃうのは、意志が弱いから」<br>
-        …実はそうじゃないんです。<br><br>
-        食行動は<strong>気持ち・環境・考え方</strong>など、たくさんの要因に影響されることがわかっています。<br>
-        研究で使われている2つのチェックで、あなたの<strong>「食べグセ」のタイプ</strong>を見てみましょう。
+        最新の心理学と栄養学に基づくチェックで、あなたの<strong>「気持ち」「環境」「考え方」</strong>を分析します。<br>
+        自分に合った、<strong>我慢しない方法</strong>が見つかります。
       </p>
       <div class="op-meta">
         <span>全39問</span><span>約7分</span><span>直感でポチポチ答えてOK</span>
       </div>
-      <button class="btn-main" onclick="app.start()">診断をはじめる</button>
+      <button class="btn-main" onclick="app.start()">今すぐ無料で診断!</button>
       <p class="op-note">※回答はどこにも送信されません。個人情報の入力もありません。</p>
     </div>
   </section>
